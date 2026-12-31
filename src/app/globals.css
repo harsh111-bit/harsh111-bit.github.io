@@ -211,8 +211,9 @@ ul.spec-val li::before { content: ''; position: absolute; left: 2px; top: 0.66em
   letter-spacing: -0.025em;
   margin-top: 40px;
   overflow-wrap: anywhere;
-  user-select: all;
 }
+.contact .email a { color: inherit; text-decoration: underline; text-decoration-color: rgba(245, 245, 247, 0.3); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.contact .email a:hover { text-decoration-color: currentColor; }
 .contact .ctas { margin-top: 28px; }
 
 /* ---------- Footer ---------- */

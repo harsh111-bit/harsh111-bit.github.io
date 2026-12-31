@@ -119,7 +119,7 @@ export default function Home() {
         <div className="wrap center">
           <h2 id="contact-h" className="headline">Let’s talk.</h2>
           <p className="sub">Open to senior full-stack roles.</p>
-          <p className="email" id="email-text">{site.email}</p>
+          <p className="email"><a id="email-text" href={`mailto:${site.email}`} aria-label={`Email ${site.email}`}>{site.email}</a></p>
           <p className="ctas">
             <CopyEmail email={site.email} />
             <a className="more" href={site.linkedin}>LinkedIn<Chevron /></a>
