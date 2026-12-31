@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { projects } from '@/content';
+import { Chevron, Shot } from '@/components/Shot';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -20,31 +21,35 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
   if (!p) notFound();
   const others = projects.filter((x) => x.slug !== p.slug);
   return (
-    <article className="case">
-      <div className="wrap">
-        <Link className="back" href="/#projects">All projects</Link>
-        <h1>{p.name}</h1>
-        <p className="line">{p.line}</p>
-        <p className="acts">
-          <a href={p.live}>Live demo</a>
-          <a href={p.code}>Code</a>
-          {p.extra && <a href={p.extra.href}>{p.extra.label}</a>}
-        </p>
-        <a className="shot" href={p.live} style={{ display: 'block' }}>
-          <img src={p.shot} srcSet={`${p.shot.replace('.webp', '-480.webp')} 480w, ${p.shot} 960w`} sizes="(max-width: 1080px) 92vw, 1040px" alt={p.shotAlt} width={960} height={600} fetchPriority="high" />
-        </a>
+    <article>
+      <header className="case-hero">
+        <div className="wrap center">
+          <Link className="back" href="/#work"><Chevron />All projects</Link>
+          <h1>{p.name}</h1>
+          <p className="tagline">{p.line}</p>
+          <p className="ctas">
+            <a className="pill" href={p.live}>Try the demo</a>
+            <a className="more" href={p.code}>Code on GitHub<Chevron /></a>
+            {p.extra && <a className="more" href={p.extra.href}>{p.extra.label}<Chevron /></a>}
+          </p>
+        </div>
+        <div className="wrap wide">
+          <Shot src={p.shot} alt={p.shotAlt} priority />
+        </div>
+      </header>
 
-        <section className="case-body">
-          <h2>The problem</h2>
-          <div className="content"><p>{p.problem}</p></div>
+      <div className="article">
+        <section aria-labelledby="problem">
+          <h2 id="problem">The problem</h2>
+          <p className="lede">{p.problem}</p>
         </section>
-        <section className="case-body">
-          <h2>How it works</h2>
-          <div className="content"><ol>{p.approach.map((a) => <li key={a}>{a}</li>)}</ol></div>
+        <section aria-labelledby="how">
+          <h2 id="how">How it works</h2>
+          <ol className="steps">{p.approach.map((a) => <li key={a}>{a}</li>)}</ol>
         </section>
-        <section className="case-body">
-          <h2>Decisions and trade-offs</h2>
-          <div className="content">
+        <section aria-labelledby="decisions">
+          <h2 id="decisions">Decisions and trade-offs</h2>
+          <div>
             {p.decisions.map((d) => (
               <div className="decision" key={d.title}>
                 <h3>{d.title}</h3>
@@ -53,29 +58,33 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
             ))}
           </div>
         </section>
-        <section className="case-body">
-          <h2>Results</h2>
-          <div className="content"><ul>{p.results.map((r) => <li key={r}>{r}</li>)}</ul></div>
+        <section aria-labelledby="results">
+          <h2 id="results">Results</h2>
+          <ul className="results">{p.results.map((r) => <li key={r}>{r}</li>)}</ul>
         </section>
-        <section className="case-body">
-          <h2>What I would do next</h2>
-          <div className="content"><p>{p.next}</p></div>
+        <section aria-labelledby="next">
+          <h2 id="next">What I would do next</h2>
+          <p>{p.next}</p>
         </section>
-        <section className="case-body">
-          <h2>Built with</h2>
-          <div className="content"><p className="stack-inline">{p.stack.join(', ')}</p></div>
-        </section>
-        <section className="case-body">
-          <h2>More projects</h2>
-          <div className="content">
-            <ul>
-              {others.map((o) => (
-                <li key={o.slug}><Link href={`/projects/${o.slug}/`}>{o.name}</Link>: {o.line}</li>
-              ))}
-            </ul>
-          </div>
+        <section aria-labelledby="built">
+          <h2 id="built">Built with</h2>
+          <p className="built">{p.stack.join(', ')}</p>
         </section>
       </div>
+
+      <section className="tile grey" aria-labelledby="more">
+        <div className="wrap">
+          <h2 id="more" className="headline">More projects.</h2>
+          <div className="next-projects">
+            {others.map((o) => (
+              <Link key={o.slug} href={`/projects/${o.slug}/`}>
+                <h3>{o.name}<Chevron /></h3>
+                <p>{o.tagline}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
     </article>
   );
 }

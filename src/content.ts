@@ -14,35 +14,49 @@ export const site = {
     'I build production web apps end to end: React, Next.js and SvelteKit front ends on Node.js and Go services with PostgreSQL. I lead a team of 4–6 web developers at PrashantAdvait Foundation, and I work AI-native with Claude Code and Codex every day.',
 };
 
-/** The proof ledger: things shipped, what they changed, and where to see them. */
-export const ledger: { what: string; result: string; where?: { label: string; href: string } }[] = [
+/** Hero copy. The headline is the thread through every project: software that stays correct under pressure. */
+export const hero = {
+  headline: 'Built to hold up.',
+  tagline:
+    'Senior full-stack engineer. I build web apps that stay correct when traffic spikes, permissions change and AI gets it wrong.',
+  stack: 'React, Next.js and SvelteKit on Node.js, Go and PostgreSQL.',
+};
+
+/** Four results from work, each also on the résumé. */
+export const stats: { value: string; label: string }[] = [
+  { value: '5M+', label: 'downloads of the Android app I build features for, in Kotlin Multiplatform' },
+  { value: '300', label: 'support agents use the CRM; I built the web side of its click-to-call and call logs' },
+  { value: '46', label: 'dashboards built by about 10 engineers on my reporting framework' },
+  { value: '22 → 1', label: 'median candidate tickets per post after my ranked linking shipped' },
+];
+
+/** Products at work. Code is private; the products are public. */
+export const products: { name: string; body: string; links?: { label: string; href: string }[]; note?: string }[] = [
   {
-    what: 'Acharya Prashant mobile app (Kotlin Multiplatform)',
-    result: 'Android and shared-logic features in an app with 5M+ downloads; 315 merged pull requests',
-    where: { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=org.acharyaprashant.apbooks' },
+    name: 'Acharya Prashant app',
+    body: 'Android and shared-logic features in Kotlin Multiplatform for an app with 5M+ downloads: community moderation, profiles and the first timed exam module. 315 merged pull requests.',
+    links: [
+      { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=org.acharyaprashant.apbooks' },
+      { label: 'App Store', href: 'https://apps.apple.com/app/id1603611866' },
+    ],
   },
   {
-    what: 'Reporting framework (SvelteKit, ClickHouse)',
-    result: 'About 10 engineers used it to build 46 dashboards',
+    name: 'acharyaprashant.org',
+    body: 'The self-serve payment QR flow over the Go payments API, with amounts set on the server, and the public feedback form with race-free rate limiting and safe retries.',
+    links: [{ label: 'Visit the site', href: 'https://acharyaprashant.org' }],
   },
   {
-    what: 'CRM for support agents (SvelteKit)',
-    result: 'Used by 300 agents; built the web side of click-to-call, call logs and call outcomes',
-  },
-  {
-    what: 'Post-to-ticket linking (Next.js, PostgreSQL)',
-    result: 'Ranked suggestions cut the median candidates per post from 22 to 1',
-  },
-  {
-    what: 'safe-limit, open-source npm package',
-    result: 'Admits exactly 5 of 100 simultaneous requests where a naive limiter admits 97–100',
-    where: { label: 'npm', href: 'https://www.npmjs.com/package/@harsh_chaudhary/safe-limit' },
+    name: 'Internal business platform',
+    body: 'One of the top contributors since 2022: about 15% of commits and 2,100+ merged pull requests. Top author of the CRM and reporting layers; led the SvelteKit 2 migration.',
+    note: 'Private code',
   },
 ];
 
 export interface Project {
   slug: string;
   name: string;
+  /** Short headline for the home-page tile. */
+  tagline: string;
   line: string;
   stack: string[];
   live: string;
@@ -61,11 +75,12 @@ export const projects: Project[] = [
   {
     slug: 'triage-desk',
     name: 'Triage Desk',
+    tagline: 'AI drafts the reply. Code decides what’s allowed. A person approves.',
     line: 'An AI drafts support replies from read-only lookups. Code decides what is allowed, and a person approves every reply.',
     stack: ['Next.js 15', 'TypeScript', 'zod', 'Claude API', 'Vitest', 'Playwright'],
     live: 'https://triage-desk-ashen.vercel.app',
     code: 'https://github.com/harsh111-bit/triage-desk',
-    shot: '/shots/triage-desk.webp',
+    shot: '/shots/triage-desk',
     shotAlt: 'Triage Desk review screen: the customer email, the steps the AI took, and the draft reply with its guardrail checks',
     problem:
       'Support teams want AI to draft replies, but a model that can promise refunds, leak another customer’s order or follow instructions hidden in an email is a liability. The question is not whether the model is usually right; it is what stops it when it is wrong.',
@@ -103,11 +118,12 @@ export const projects: Project[] = [
   {
     slug: 'permit',
     name: 'Permit',
+    tagline: 'Every permission, checked on the server, on every request.',
     line: 'Roles and grantable permissions for a Next.js app, checked on the server for every request, with an audit log.',
     stack: ['Next.js 15', 'Server actions', 'PostgreSQL', 'Drizzle', 'Playwright'],
     live: 'https://permit-demo-pi.vercel.app',
     code: 'https://github.com/harsh111-bit/permit',
-    shot: '/shots/permit.webp',
+    shot: '/shots/permit',
     shotAlt: 'Permit roles screen: a matrix of permissions against Admin, Editor and Viewer roles',
     problem:
       'Many apps hide buttons by role but forget to check on the server, or give admins an implicit override that quietly spreads. I redesigned authorization at work to replace exactly that; Permit is a public version of the idea.',
@@ -141,12 +157,13 @@ export const projects: Project[] = [
   {
     slug: 'safe-limit',
     name: 'safe-limit',
+    tagline: 'Exactly 5 of 100 simultaneous requests. No Redis.',
     line: 'An npm package for exact rate limits and idempotency keys on PostgreSQL. No Redis needed.',
     stack: ['TypeScript', 'Node.js', 'PostgreSQL', 'Express', 'GitHub Actions'],
     live: 'https://harsh111-bit.github.io/safe-limit/',
     code: 'https://github.com/harsh111-bit/safe-limit',
     extra: { label: 'npm', href: 'https://www.npmjs.com/package/@harsh_chaudhary/safe-limit' },
-    shot: '/shots/safe-limit.webp',
+    shot: '/shots/safe-limit',
     shotAlt: 'safe-limit demo page: 100 simultaneous requests, with a naive limiter letting 97 through and safe-limit letting exactly 5 through',
     problem:
       'Most hand-rolled limiters count requests and then insert a new row. When requests arrive together they all read the same old count and all get in, which is how a feedback form ends up with 97 submissions when the limit was 5.',

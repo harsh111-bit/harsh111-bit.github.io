@@ -22,7 +22,7 @@ export function CopyEmail({ email }: { email: string }) {
     setTimeout(() => setState('idle'), 2000);
   }
   return (
-    <button type="button" className="copy" onClick={copy} aria-live="polite">
+    <button type="button" className="pill" onClick={copy} aria-live="polite">
       {state === 'copied' ? 'Copied' : state === 'select' ? 'Selected, press Ctrl+C' : 'Copy email'}
     </button>
   );

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import { site } from '@/content';
+import '@fontsource-variable/inter';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
     type: 'website',
     url: site.url,
     title: `${site.name}, senior full-stack engineer`,
-    description: 'React, Next.js and SvelteKit on Node.js, Go and PostgreSQL. Three live projects with code, tests and case studies.',
+    description: 'Senior full-stack engineer. React, Next.js and SvelteKit on Node.js, Go and PostgreSQL. Three live projects with code, tests and write-ups.',
     images: [{ url: '/og.png', width: 1200, height: 630, alt: `${site.name}, senior full-stack engineer` }],
   },
   twitter: { card: 'summary_large_image' },
@@ -20,8 +21,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f6f7f9' },
-    { media: '(prefers-color-scheme: dark)', color: '#0d1324' },
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#000000' },
   ],
 };
 
@@ -30,23 +31,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body>
         <a className="skip" href="#main">Skip to content</a>
-        <header className="top">
+        <header className="nav">
           <div className="wrap">
             <Link href="/" className="wordmark">{site.name}</Link>
             <nav aria-label="Sections">
-              <Link href="/#projects">Projects</Link>
-              <Link href="/#experience">Experience</Link>
+              <Link href="/#work">Work</Link>
+              <Link href="/#experience" className="hide-sm">Experience</Link>
               <Link href="/#contact">Contact</Link>
+              <a className="pill small" href={site.resume}>Résumé</a>
             </nav>
-            <a className="resume" href={site.resume}>Résumé (PDF)</a>
           </div>
         </header>
         <main id="main">{children}</main>
         <footer className="foot">
           <div className="wrap">
-            <span>{site.name}</span>
+            <span>© 2026 {site.name}</span>
             <span>
-              Built with Next.js and TypeScript. <a href="https://github.com/harsh111-bit/harsh111-bit.github.io">Source</a>
+              Built with Next.js and TypeScript. <a href="https://github.com/harsh111-bit/harsh111-bit.github.io">View source</a>
             </span>
           </div>
         </footer>
