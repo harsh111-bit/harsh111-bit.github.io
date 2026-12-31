@@ -5,7 +5,7 @@
 export const site = {
   name: 'Harsh Chaudhary',
   role: 'Senior Software Engineer, full stack',
-  url: 'https://harsh111-bit.github.io',
+  url: 'https://harsh-chaudhary.com',
   email: 'harshchaudhary1123@gmail.com',
   github: 'https://github.com/harsh111-bit',
   linkedin: 'https://www.linkedin.com/in/harsh-chaudhary-a6a908195/',
@@ -160,7 +160,7 @@ export const projects: Project[] = [
     tagline: 'Exactly 5 of 100 simultaneous requests. No Redis.',
     line: 'An npm package for exact rate limits and idempotency keys on PostgreSQL. No Redis needed.',
     stack: ['TypeScript', 'Node.js', 'PostgreSQL', 'Express', 'GitHub Actions'],
-    live: 'https://harsh111-bit.github.io/safe-limit/',
+    live: 'https://harsh-chaudhary.com/safe-limit/',
     code: 'https://github.com/harsh111-bit/safe-limit',
     extra: { label: 'npm', href: 'https://www.npmjs.com/package/@harsh_chaudhary/safe-limit' },
     shot: '/shots/safe-limit',
