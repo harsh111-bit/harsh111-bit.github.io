@@ -40,7 +40,7 @@ export default function Home() {
       <section id="work" aria-labelledby="work-h">
         <div className="tile light intro">
           <div className="wrap center">
-            <h2 id="work-h" className="headline">Three projects you can try.</h2>
+            <h2 id="work-h" className="headline">Four projects you can try.</h2>
             <p className="sub">Each one is live, open source and tested, with a write-up of the decisions behind it.</p>
           </div>
         </div>

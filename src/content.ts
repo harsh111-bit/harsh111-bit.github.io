@@ -116,6 +116,49 @@ export const projects: Project[] = [
     next: 'Connect a real inbox, store decisions in a database, and track eval scores over time as prompts and models change.',
   },
   {
+    slug: 'claimsense',
+    name: 'ClaimSense',
+    tagline: 'AI reads the claim. Rules decide what the policy allows. A person approves.',
+    line: 'A Python service for insurance claim intake: the model extracts and flags, code checks the policy, and a reviewer makes every decision.',
+    stack: ['Python', 'FastAPI', 'SQLAlchemy 2.0', 'Pydantic', 'pytest', 'Claude API'],
+    live: 'https://claimsense-two.vercel.app',
+    code: 'https://github.com/harsh111-bit/claimsense',
+    shot: '/shots/claimsense',
+    shotAlt: 'ClaimSense claim screen: extracted fields, policy rule results, retrieved clauses and AI risk flags for a theft claim',
+    problem:
+      'Insurers want AI to read incoming claims, but a model that misreads a date, invents a policy clause or quietly approves an excluded claim creates real financial and regulatory risk. The useful question is what catches the model when it is wrong.',
+    approach: [
+      'The model turns free-text claims into structured fields. The output must validate against a Pydantic schema; one retry is allowed, then the claim goes to a person.',
+      'BM25 retrieval finds the policy clauses most relevant to the incident.',
+      'Plain Python rules check the policy period, the limit, the 48-hour notice, theft FIR timing and required documents.',
+      'The model adds risk notes that must cite clauses. A citation guard blocks any note citing a clause that was never retrieved or checked, and a reviewer approves or rejects with a full audit trail.',
+    ],
+    decisions: [
+      {
+        title: 'Schema validation with a human fallback',
+        body: 'Every model answer is parsed into a Pydantic model. A malformed answer gets one retry; a second failure sends the claim to a person instead of guessing.',
+      },
+      {
+        title: 'Rules decide, the model explains',
+        body: 'Coverage limits, dates and document checks are deterministic code. The model only adds context, so a confident but wrong answer cannot change what the policy allows.',
+      },
+      {
+        title: 'A citation guard against invented clauses',
+        body: 'Risk notes may only cite clauses the pipeline retrieved or checked. The demo includes a note citing a clause that does not exist, and it is blocked before the reviewer sees it.',
+      },
+      {
+        title: 'Replay mode and evals',
+        body: 'The demo replays prepared model outputs, including deliberately broken ones, so it is free and repeatable. A live adapter calls Claude with forced tool use when a key is set.',
+      },
+    ],
+    results: [
+      '8 claims with expected outcomes checked by evals in CI: fields, failed rules, shown and blocked flags, clauses and status',
+      'A malformed extraction recovered by the retry, and an invented clause citation blocked by the guard',
+      '14 pytest tests, including the human fallback and the API flow',
+    ],
+    next: 'Add PDF intake, move retrieval to pgvector embeddings on PostgreSQL, and track eval scores over time as prompts and models change.',
+  },
+  {
     slug: 'permit',
     name: 'Permit',
     tagline: 'Every permission, checked on the server, on every request.',
